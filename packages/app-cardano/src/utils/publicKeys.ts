@@ -5,9 +5,16 @@ import {
   bech32Encode,
 } from '@cypherock/sdk-utils';
 
-const NETWORK_ID = 0x01;
-const STAKE_BECH32_PREFIX = 'stake';
-const PAYMENT_BECH32_PREFIX = 'addr';
+const enum CARDANO_NETWORK_ID {
+  TESTNET = 0x00,
+  MAINNET = 0x01,
+}
+
+const NETWORK_ID = CARDANO_NETWORK_ID.MAINNET;
+const STAKE_BECH32_PREFIX =
+  NETWORK_ID === CARDANO_NETWORK_ID.MAINNET ? 'stake' : 'stake_test';
+const PAYMENT_BECH32_PREFIX =
+  NETWORK_ID === CARDANO_NETWORK_ID.MAINNET ? 'addr' : 'addr_test';
 
 /**
  * @brief Derive payment address for cardano network
@@ -22,7 +29,7 @@ export const derivePaymentAddress = (
   stakePublicKey: Uint8Array,
 ): string => {
   const rawPaymentAddr = new Uint8Array(1 + 28 + 28);
-  rawPaymentAddr.set(Uint8Array.from([0x01]), 0);
+  rawPaymentAddr.set(Uint8Array.from([NETWORK_ID]), 0);
 
   const blake2bPaymentPubKey = blake2b(paymentPublicKey, undefined, 28);
   rawPaymentAddr.set(blake2bPaymentPubKey, 1);
