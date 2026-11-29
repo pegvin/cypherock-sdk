@@ -58,6 +58,7 @@ export const getUserVerifiedPublicKey = async (
       onEvent: params.onEvent,
     },
     forceStatusUpdate,
+    true,
   );
 
   return {
